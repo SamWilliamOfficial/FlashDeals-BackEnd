@@ -1,0 +1,56 @@
+server:
+  port: 8222
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      discovery:
+        enabled: true
+      routes:
+        - id: LocationService
+          uri: http://localhost:8090
+          predicates:
+            - Path=/LocationService/api/**
+          filters:
+            - StripPrefix=1
+        - id: AuthentificationService
+          uri: http://localhost:8093
+          predicates:
+            - Path=/AuthentificationService/**
+          filters:
+            - StripPrefix=1
+        - id: daomongoservice
+          uri: http://localhost:8099
+          predicates:
+            - Path=/daomongoservice/api/**
+          filters:
+            - StripPrefix=1
+        - id: UserService
+          uri: http://localhost:8092
+          predicates:
+            - Path=/userService/**
+          filters:
+            - StripPrefix=1
+        - id: BusinessService
+          uri: http://localhost:8096
+          predicates:
+            - Path=/businessService/**
+          filters:
+            - StripPrefix=1
+      metadata:
+        cors:
+          allowedOrigins: '*'
+          allowedMethods:
+            - POST
+            - GET
+          allowedHeaders: '*'
+          maxAge: 30
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+

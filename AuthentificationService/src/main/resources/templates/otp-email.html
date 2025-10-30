@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Password Reset OTP</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body style="background-color: #e7ecef; font-family: Arial, sans-serif;">
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card my-5" style="border-radius: 15px; background-color: white; padding: 20px;">
+                <div class="card-body text-center">
+                    <img src="cid:flashDealsLogo" alt="FlashDeals Logo" style="width: 150px; display: block; margin: 0 auto 20px;">
+                    <h2 class="mb-4" style="color: #6d9e67; text-align: center; font-weight: 600;">Password Reset OTP</h2>
+                    <p style="font-size: 16px; text-align: center; color: #333;">Your OTP for password reset is:</p>
+                    <h1 class="otp-code"  style="font-size: 48px; text-align: center; color: #265b50; font-weight: bold; margin-bottom: 20px;">
+                        <strong th:text="${otp}">647849</strong>
+                    </h1>
+                    <p style="font-size: 14px; text-align: center; color: #777;">
+                        Please enter this code in the application within 1 minutes to reset your password.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <p style="text-align: center; color: black;">
+                    &copy; <strong>2024 FlashDeals. Tous droits réservés</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

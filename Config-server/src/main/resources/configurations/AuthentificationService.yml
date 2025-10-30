@@ -1,0 +1,63 @@
+server:
+  port: 8093
+
+spring:
+  application:
+    name: AuthentificationService
+  cloud:
+    config:
+      uri: http://localhost:8888
+      fail-fast: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: taribmouad@gmail.com
+    password: gyhu kuev awcg dvqy
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+  redis:
+    host: localhost
+    port: 6379
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: 426912563868-7agfo77l0gvrohhm1fphlk6gvhi3d3kc.apps.googleusercontent.com
+            scope:
+              - profile
+              - email
+            redirect-uri: "{baseUrl}/login/oauth2/code/google"
+            client-name: Google
+            authorization-grant-type: authorization_code
+        provider:
+          google:
+            authorization-uri: https://accounts.google.com/o/oauth2/auth
+            token-uri: https://oauth2.googleapis.com/token
+            user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+
+logging:
+  level:
+    org:
+      springframework:
+        security: TRACE
